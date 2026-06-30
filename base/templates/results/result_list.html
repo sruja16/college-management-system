@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Results</h2>
+
+<a href="{% url 'add_result' %}" class="btn btn-success">
+Add Result
+</a>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Student</th>
+<th>Examination</th>
+<th>Marks</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for result in results %}
+
+<tr>
+
+<td>{{ result.student }}</td>
+<td>{{ result.exam }}</td>
+<td>{{ result.marks_obtained }}</td>
+
+<td>
+
+<a href="{% url 'edit_result' result.id %}" class="btn btn-primary btn-sm">
+
+Edit
+
+</a>
+
+<a href="{% url 'delete_result' result.id %}" class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center">
+
+No Results Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

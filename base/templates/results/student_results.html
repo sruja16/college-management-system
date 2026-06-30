@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2>
+
+{{ student.first_name }} {{ student.last_name }}
+
+</h2>
+
+<hr>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Exam</th>
+<th>Subject</th>
+<th>Total Marks</th>
+<th>Marks Obtained</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for result in results %}
+
+<tr>
+
+<td>{{ result.exam.exam_name }}</td>
+
+<td>{{ result.exam.subject }}</td>
+
+<td>{{ result.exam.total_marks }}</td>
+
+<td>{{ result.marks_obtained }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center">
+
+No Results Available
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<a href="{% url 'student_list' %}" class="btn btn-secondary">
+
+Back
+
+</a>
+
+</div>
+
+{% endblock %}

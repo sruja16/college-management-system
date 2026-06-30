@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4 fw-bold text-primary">
+        Dashboard
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 bg-primary text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-user-graduate fa-3x mb-3"></i>
+                    <h5>Total Students</h5>
+                    <h2>{{ total_students }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 bg-success text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-user-tie fa-3x mb-3"></i>
+                    <h5>Total Faculty</h5>
+                    <h2>{{ total_faculty }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 bg-warning text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-building fa-3x mb-3"></i>
+                    <h5>Departments</h5>
+                    <h2>{{ total_departments }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 bg-danger text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-book fa-3x mb-3"></i>
+                    <h5>Courses</h5>
+                    <h2>{{ total_courses }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 bg-info text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-book-open fa-3x mb-3"></i>
+                    <h5>Subjects</h5>
+                    <h2>{{ total_subjects }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 bg-secondary text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-file-lines fa-3x mb-3"></i>
+                    <h5>Examinations</h5>
+                    <h2>{{ total_exams }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 bg-dark text-white">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-bullhorn fa-3x mb-3"></i>
+                    <h5>Notices</h5>
+                    <h2>{{ total_notices }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-primary text-white">
+            Welcome
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                College Management System
+            </h5>
+
+            <p class="card-text">
+                Welcome to the College Management System Dashboard.
+                From here you can manage students, faculty,
+                departments, attendance, examinations,
+                results, fees and notices.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

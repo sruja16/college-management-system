@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Delete Department</h2>
+
+    <div class="alert alert-danger mt-4">
+
+        <h5>
+            Are you sure you want to delete
+            <strong>{{ department.name }}</strong>?
+        </h5>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button class="btn btn-danger">
+            Delete
+        </button>
+
+        <a href="{% url 'department_list' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

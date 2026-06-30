@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Attendance</h2>
+
+<a href="{% url 'add_attendance' %}" class="btn btn-success">
+
+Mark Attendance
+
+</a>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Student</th>
+<th>Subject</th>
+<th>Faculty</th>
+<th>Date</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in attendance %}
+
+<tr>
+
+<td>{{ a.student }}</td>
+
+<td>{{ a.subject }}</td>
+
+<td>{{ a.faculty }}</td>
+
+<td>{{ a.date }}</td>
+
+<td>
+
+{% if a.status == "Present" %}
+
+<span class="badge bg-success">
+
+Present
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Absent
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="{% url 'edit_attendance' a.id %}" class="btn btn-primary btn-sm">
+
+Edit
+
+</a>
+
+<a href="{% url 'delete_attendance' a.id %}" class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6" class="text-center">
+
+No Attendance Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

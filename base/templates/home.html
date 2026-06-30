@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row mt-5">
+
+        <div class="col-md-12 text-center">
+
+            <h1 class="display-4 fw-bold text-primary">
+                College Management System
+            </h1>
+
+            <p class="lead mt-3">
+                Welcome to the College Management System.
+                This application helps manage students, faculty,
+                departments, attendance, examinations, results,
+                fees, and notices efficiently.
+            </p>
+
+            <hr>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-5">
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-user-graduate fa-3x text-primary mb-3"></i>
+
+                    <h4>Students</h4>
+
+                    <p>
+                        Manage student records.
+                    </p>
+
+                    <a href="{% url 'student_list' %}" class="btn btn-primary">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-user-tie fa-3x text-success mb-3"></i>
+
+                    <h4>Faculty</h4>
+
+                    <p>
+                        Manage faculty details.
+                    </p>
+
+                    <a href="{% url 'faculty_list' %}" class="btn btn-success">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-building fa-3x text-warning mb-3"></i>
+
+                    <h4>Departments</h4>
+
+                    <p>
+                        Manage departments.
+                    </p>
+
+                    <a href="{% url 'department_list' %}" class="btn btn-warning">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-calendar-check fa-3x text-danger mb-3"></i>
+
+                    <h4>Attendance</h4>
+
+                    <p>
+                        Manage attendance.
+                    </p>
+
+                    <a href="{% url 'attendance_list' %}" class="btn btn-danger">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
